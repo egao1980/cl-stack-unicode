@@ -43,7 +43,7 @@
   :in-order-to ((test-op (test-op "cl-stack-unicode/tests"))))
 
 (defsystem "cl-stack-unicode/tests"
-  :depends-on ("cl-stack-unicode" "unicode-protocol/conformance" "rove")
+  :depends-on ("cl-stack-unicode" "unicode-protocol/conformance" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
