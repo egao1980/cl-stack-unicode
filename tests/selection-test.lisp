@@ -47,3 +47,13 @@
   (ok (string= "strasse" (casefold "Straße")))
   (ok (eq :lu (general-category #\A)))
   (ok (string= "xn--bcher-kva.de" (idna-name-to-ascii "bücher.de"))))
+
+;;; 0.1.1 (cl-stack-unicode#2): break positions are indices of the Lisp string
+;;; and cover all of it, also after a character outside the BMP
+;;; (unicode-protocol#17).
+(deftest break-positions-are-string-indices
+  (let ((text (coerce (list #\a (code-char #x1F600) #\b #\c) 'string))
+        (units '()))
+    (unicode-protocol:map-breaks (lambda (start end) (push (list start end) units))
+                                 text :kind :grapheme)
+    (ok (equal '((0 1) (1 2) (2 3) (3 4)) (reverse units)))))
