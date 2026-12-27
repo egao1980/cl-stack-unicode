@@ -4,7 +4,7 @@
 ;;; Lisp and platform (cl-stack#932).
 
 (defun icu-platform-p ()
-  (uiop:featurep '(:and (:or :sbcl :ccl :ecl)
+  (uiop:featurep '(:and (:or :sbcl :ccl :ecl :miser)
                    (:or (:and (:or :darwin :macos) (:or :arm64 :aarch64))
                         (:and :linux (:or :x86-64 :x86_64 :arm64 :aarch64))
                         (:and (:or :windows :win32 :mswindows)
