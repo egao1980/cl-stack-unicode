@@ -5,19 +5,19 @@
 ;;; registry then picks by tier, whatever the load order.
 ;;;
 ;;; ICU4C natives come from cl-stack-icu's overlays: macOS arm64, Linux x86-64
-;;; and arm64, Windows x86-64; through CFFI on SBCL, CCL and ECL. ABCL uses
-;;; ICU4J. Keep the platform list in step with cl-stack-icu's :overlays.
+;;; and arm64, Windows x86-64; through CFFI on SBCL, CCL, ECL and Miser. ABCL
+;;; uses ICU4J. Keep the platform list in step with cl-stack-icu's :overlays.
 
 (defsystem "cl-stack-unicode"
-  :version "0.1.2"
+  :version "0.1.3"
   :description "unicode-protocol with the best backend for this Lisp: ICU, then the implementation's tables, then pure Lisp"
   :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on (
                ;; 0.1.2: Joining_Type (unicode-protocol#9)
                (:version "unicode-protocol" "0.3.0")
-               ;; Tier 1: ICU4C (cl-stack-icu natives) on SBCL, CCL, ECL.
-               (:feature (:and (:or :sbcl :ccl :ecl)
+               ;; Tier 1: ICU4C (cl-stack-icu natives) on SBCL, CCL, ECL, Miser.
+               (:feature (:and (:or :sbcl :ccl :ecl :miser)
                                (:or (:and (:or :darwin :macos) (:or :arm64 :aarch64))
                                     (:and :linux (:or :x86-64 :x86_64 :arm64 :aarch64))
                                     (:and (:or :windows :win32 :mswindows)
@@ -36,7 +36,7 @@
                ;; on other Lisps, and on SBCL the capabilities its tables lack
                ;; (IDNA).
                (:feature (:not (:or :abcl
-                                    (:and (:or :sbcl :ccl :ecl)
+                                    (:and (:or :sbcl :ccl :ecl :miser)
                                           (:or (:and (:or :darwin :macos) (:or :arm64 :aarch64))
                                                (:and :linux (:or :x86-64 :x86_64 :arm64 :aarch64))
                                                (:and (:or :windows :win32 :mswindows)
