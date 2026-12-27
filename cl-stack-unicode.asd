@@ -9,22 +9,22 @@
 ;;; ICU4J. Keep the platform list in step with cl-stack-icu's :overlays.
 
 (defsystem "cl-stack-unicode"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "unicode-protocol with the best backend for this Lisp: ICU, then the implementation's tables, then pure Lisp"
   :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on (
-               ;; 0.1.1: break positions are Lisp string indices (unicode-protocol#17)
-               (:version "unicode-protocol" "0.2.2")
+               ;; 0.1.2: Joining_Type (unicode-protocol#9)
+               (:version "unicode-protocol" "0.3.0")
                ;; Tier 1: ICU4C (cl-stack-icu natives) on SBCL, CCL, ECL.
                (:feature (:and (:or :sbcl :ccl :ecl)
                                (:or (:and (:or :darwin :macos) (:or :arm64 :aarch64))
                                     (:and :linux (:or :x86-64 :x86_64 :arm64 :aarch64))
                                     (:and (:or :windows :win32 :mswindows)
                                           (:or :x86-64 :x86_64 :amd64))))
-                (:version "unicode-backend-icu" "0.2.1"))
+                (:version "unicode-backend-icu" "0.3.0"))
                ;; Tier 1 on ABCL: ICU4J.
-               (:feature :abcl (:version "unicode-backend-icu4j" "0.2.0"))
+               (:feature :abcl (:version "unicode-backend-icu4j" "0.3.0"))
                ;; Tier 2: SBCL's own tables, where ICU has no natives.
                (:feature (:and :sbcl
                                (:not (:or (:and (:or :darwin :macos) (:or :arm64 :aarch64))
@@ -41,7 +41,7 @@
                                                (:and :linux (:or :x86-64 :x86_64 :arm64 :aarch64))
                                                (:and (:or :windows :win32 :mswindows)
                                                      (:or :x86-64 :x86_64 :amd64))))))
-                (:version "unicode-backend-cl-unicode" "0.5.0")))
+                (:version "unicode-backend-cl-unicode" "0.7.0")))
   :in-order-to ((test-op (test-op "cl-stack-unicode/tests"))))
 
 (defsystem "cl-stack-unicode/tests"
