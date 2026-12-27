@@ -39,7 +39,7 @@
     (ok (null (asdf:component-loaded-p "unicode-backend-sbcl")))))
 
 (deftest every-core-capability-has-a-backend
-  (dolist (capability '(:properties :normalize :casefold :idna :script))
+  (dolist (capability '(:properties :joining-type :normalize :casefold :idna :script))
     (ok (default-unicode-backend capability)
         (format nil "~s has a backend" capability))))
 
